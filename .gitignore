@@ -1,0 +1,6 @@
+# Track only source code: ignore extensionless binaries and object files
+*
+!*/
+!*.*
+!LICENSE
+*.o
