@@ -1,0 +1,26 @@
+# asm-lsp config (Zed "assembly" extension, asm-lsp v0.10.x)
+# By default asm-lsp picks the host arch (arm64 on Apple Silicon),
+# so x86-64 NASM files get ARM hints and a pile of bogus errors.
+
+[default_config]
+version = "0.10.1"
+assembler = "gas"
+instruction_set = "arm64"
+
+[default_config.opts]
+diagnostics = true
+default_diagnostics = true
+
+# x86-64 NASM server
+[[project]]
+path = "amd64server"
+version = "0.10.1"
+assembler = "nasm"
+instruction_set = "x86-64"
+
+[project.opts]
+# real diagnostics from nasm (brew install nasm)
+compiler = "/opt/homebrew/bin/nasm"
+compile_flags_txt = ["-f", "elf64", "-o", "/dev/null"]
+diagnostics = true
+default_diagnostics = false

@@ -149,4 +149,4 @@ sep: .asciz ": "
 endl: .asciz "\n"
 digit: .asciz "0"
 input: .space 128
-numbuf: .space 18446744073709551615
+; numbuf: .space 18446744073709551615
